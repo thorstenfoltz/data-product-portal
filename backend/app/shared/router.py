@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Security
 
+from app.assistant.router import router as assistant
 from app.authorization.admin.router import router as admin
 from app.authorization.role_assignments.router import router as role_assignment
 from app.authorization.roles.router import router as role
@@ -81,3 +82,4 @@ router.include_router(exploration)
 router.include_router(access_duration)
 router.include_router(group)
 router.include_router(machine_user)
+router.include_router(assistant)

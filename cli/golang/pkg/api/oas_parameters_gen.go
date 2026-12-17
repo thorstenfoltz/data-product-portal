@@ -478,6 +478,11 @@ type OverwriteOutputPortDataQualitySummaryParams struct {
 	SummaryID     uuid.UUID
 }
 
+// RateAssistantAnswerParams is parameters of rate_assistant_answer operation.
+type RateAssistantAnswerParams struct {
+	ID uuid.UUID
+}
+
 // ReactivateUserParams is parameters of reactivate_user operation.
 type ReactivateUserParams struct {
 	ID uuid.UUID

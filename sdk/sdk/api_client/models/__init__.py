@@ -21,7 +21,13 @@ from .approve_link_between_technical_asset_and_output_port_request import (
 from .approve_output_port_as_input_port_request import (
     ApproveOutputPortAsInputPortRequest,
 )
+from .ask_assistant_request import AskAssistantRequest
+from .ask_assistant_response import AskAssistantResponse
 from .assignment_filter import AssignmentFilter
+from .assistant_link import AssistantLink
+from .assistant_message import AssistantMessage
+from .assistant_role import AssistantRole
+from .assistant_status_response import AssistantStatusResponse
 from .authorization_action import AuthorizationAction
 from .aws_credentials import AWSCredentials
 from .aws_environment_platform_configuration import AWSEnvironmentPlatformConfiguration
@@ -230,6 +236,7 @@ from .get_technical_assets_response_item_configuration import (
 from .get_user_notifications_response import GetUserNotificationsResponse
 from .get_user_notifications_response_item import GetUserNotificationsResponseItem
 from .get_users_response import GetUsersResponse
+from .give_assistant_consent_request import GiveAssistantConsentRequest
 from .global_role_assignment_response import GlobalRoleAssignmentResponse
 from .grant_output_port_access_request import GrantOutputPortAccessRequest
 from .graph import Graph
@@ -368,6 +375,7 @@ from .plugin_response import PluginResponse
 from .postgre_sql_config import PostgreSQLConfig
 from .prototype import Prototype
 from .query_stats_granularity import QueryStatsGranularity
+from .rate_assistant_answer_request import RateAssistantAnswerRequest
 from .redshift_config import RedshiftConfig
 from .remove_output_port_as_input_port_request import RemoveOutputPortAsInputPortRequest
 from .render_technical_asset_access_path_request import (
@@ -504,7 +512,13 @@ __all__ = (
     "AnnouncementType",
     "ApproveLinkBetweenTechnicalAssetAndOutputPortRequest",
     "ApproveOutputPortAsInputPortRequest",
+    "AskAssistantRequest",
+    "AskAssistantResponse",
     "AssignmentFilter",
+    "AssistantLink",
+    "AssistantMessage",
+    "AssistantRole",
+    "AssistantStatusResponse",
     "AuthorizationAction",
     "AWSCredentials",
     "AWSEnvironmentPlatformConfiguration",
@@ -665,6 +679,7 @@ __all__ = (
     "GetUserNotificationsResponse",
     "GetUserNotificationsResponseItem",
     "GetUsersResponse",
+    "GiveAssistantConsentRequest",
     "GlobalRoleAssignmentResponse",
     "GrantOutputPortAccessRequest",
     "Graph",
@@ -767,6 +782,7 @@ __all__ = (
     "PostgreSQLConfig",
     "Prototype",
     "QueryStatsGranularity",
+    "RateAssistantAnswerRequest",
     "RedshiftConfig",
     "RemoveOutputPortAsInputPortRequest",
     "RenderTechnicalAssetAccessPathRequest",

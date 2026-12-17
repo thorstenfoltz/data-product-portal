@@ -9,6 +9,8 @@ sidebar_position: 200
 ### features
 
 - **[Marketplace]**: Each card lists its first two Output Ports by name, each with its own **Add to cart** button. When a Data Product has more Output Ports, the button next to **+N more** opens a dialog to pick the Output Ports.
+- **[API/UI]**: An experimental assistant in the sidebar answers questions about the portal and looks up what you have and may do, with the access you have yourself. It needs an AI model: set `ASSISTANT_API_KEY` and `ASSISTANT_MODEL`, or `assistant.api_key` and `assistant.model` in Helm. Without them it tells users that it is not set up. Users agree to a privacy notice before their first question, and can ask 30 questions per hour by default. See [Asking the assistant](./user-guide/assistant.md) and [how to set it up and monitor it](./developer-guide/installation.md#assistant).
+- **[MCP]**: New tools `search_docs`, `get_current_user`, `get_allowed_actions` and `get_enabled_integrations` let an AI agent look up the documentation, the user's own products and requests, what the user may do, and which integrations are enabled.
 - **[UI]**: Success colours across the portal, such as success buttons, tags, alerts and status badges, use a darker green, `#03753E`, harmonised with the primary colour so white text on it stays readable.
 
 ### bugfixes
