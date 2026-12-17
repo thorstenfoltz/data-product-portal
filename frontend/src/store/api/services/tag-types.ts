@@ -43,6 +43,7 @@ export enum TagTypes {
     Announcements = 'Announcements',
     Access = 'Access',
     AdminElevation = 'AdminElevation',
+    Assistant = 'Assistant',
 }
 
 export const STATIC_TAG_ID = {

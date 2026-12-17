@@ -29,6 +29,10 @@ type ApproveOutputPortTechnicalAssetLinkRes interface {
 	approveOutputPortTechnicalAssetLinkRes()
 }
 
+type AskAssistantRes interface {
+	askAssistantRes()
+}
+
 type BecomeAdminRes interface {
 	becomeAdminRes()
 }
@@ -219,6 +223,10 @@ type GetAllPlatformServiceConfigurationsRes interface {
 
 type GetAllPlatformsRes interface {
 	getAllPlatformsRes()
+}
+
+type GetAssistantStatusRes interface {
+	getAssistantStatusRes()
 }
 
 type GetCurrentUserGroupsRes interface {
@@ -441,6 +449,10 @@ type GetUsersRes interface {
 	getUsersRes()
 }
 
+type GiveAssistantConsentRes interface {
+	giveAssistantConsentRes()
+}
+
 type GrantOutputPortAccessRes interface {
 	grantOutputPortAccessRes()
 }
@@ -503,6 +515,10 @@ type ModifyOutputPortRoleAssignmentRes interface {
 
 type OverwriteOutputPortDataQualitySummaryRes interface {
 	overwriteOutputPortDataQualitySummaryRes()
+}
+
+type RateAssistantAnswerRes interface {
+	rateAssistantAnswerRes()
 }
 
 type ReactivateUserRes interface {

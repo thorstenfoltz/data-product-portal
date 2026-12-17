@@ -146,6 +146,10 @@ output ports, ...). The source of this data can be found in the [sample_data.sql
 If you want to see different data in the sandbox mode, you can either modify this file or create your custom data file
 and reference that one in the [compose.yaml](compose.yaml) instead of the 'sample_data.sql' file.
 
+### Assistant
+
+The assistant in the sidebar needs an API key and an AI model. See [how to get and set them](backend/app/assistant/README.md).
+
 ### Limitations
 
 The default local sandbox is [configured](.env.docker) to *disable OAuth*. This allows for a

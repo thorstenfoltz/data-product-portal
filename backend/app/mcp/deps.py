@@ -6,7 +6,9 @@ these utilities without creating circular dependencies.
 
 import asyncio
 from contextlib import contextmanager
-from typing import Annotated, Any, Optional
+from contextvars import ContextVar
+from typing import Annotated, Any, Iterator, Optional
+from uuid import UUID
 
 import jwt as pyjwt
 from fastmcp.dependencies import Depends
@@ -27,6 +29,23 @@ from app.users.model import User
 from app.users.model import User as UserModel
 
 MCP_USER_ID_STATE_KEY = "mcp_user_id"
+
+_acting_user_id: ContextVar[Optional[UUID]] = ContextVar(
+    "mcp_acting_user_id", default=None
+)
+
+
+@contextmanager
+def mcp_acting_as(user_id: UUID) -> Iterator[None]:
+    """Run tools in this process as a user the REST API already authenticated.
+
+    Their sessions are read-only: nothing is flushed, so no event is queued either.
+    """
+    token = _acting_user_id.set(user_id)
+    try:
+        yield
+    finally:
+        _acting_user_id.reset(token)
 
 
 def initialize_models() -> None:
@@ -115,6 +134,9 @@ async def get_mcp_authenticated_user(
 
     When OIDC is disabled the default portal user is returned.
     """
+    if user_id := _acting_user_id.get():
+        return ensure_active(db.get_one(UserModel, user_id))
+
     user = _resolve_mcp_user(db)
     await get_context().set_state(MCP_USER_ID_STATE_KEY, user.id, serializable=False)
     return user
@@ -165,7 +187,12 @@ def _resolve_mcp_user(db: Session) -> UserModel:
 @contextmanager
 def get_user_db_session(user: Annotated[User, Depends(get_mcp_authenticated_user)]):
     with db_session() as db, acting_as(db, user.id):
-        yield db
+        if _acting_user_id.get() is None:
+            yield db
+            return
+        with db.no_autoflush:
+            yield db
+        db.rollback()
 
 
 def authorize_data_product_read_integrations(

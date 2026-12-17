@@ -3,6 +3,7 @@ from fastapi import HTTPException
 from fastmcp.exceptions import ToolError
 
 from app.authorization.roles.schema import Scope
+from app.core.authz import REDACTION_VALUE
 from app.core.authz.actions import AuthorizationAction
 from app.data_products.model import DataProductVisibility
 from app.data_products.service import DataProductService
@@ -19,6 +20,7 @@ from tests.factories import (
     DataProductFactory,
     DataProductRoleAssignmentFactory,
     DomainFactory,
+    InputPortFactory,
     OutputPortFactory,
     RoleFactory,
     TechnicalAssetFactory,
@@ -211,3 +213,29 @@ def test_universal_search__technical_asset_of_hidden_data_product(
     assert [
         asset.name for asset in result["results"]["technical_assets"]
     ] == expected_names
+
+
+def test_get_consuming_products__redacts_hidden_data_products(session):
+    user = UserFactory()
+    output_port = OutputPortFactory()
+    visible = DataProductFactory()
+    hidden = DataProductFactory(visibility=DataProductVisibility.HIDDEN)
+    for consumer in (visible, hidden):
+        InputPortFactory(
+            output_port=output_port, consuming_abstract_data_product=consumer
+        )
+
+    with as_user(session, user.id):
+        result = call_mcp_tool(
+            "get_consuming_products",
+            {
+                "output_port_id": str(output_port.id),
+                "data_product_id": str(output_port.data_product_id),
+            },
+        )
+
+    consumers = result.data["consuming_data_products"]
+    assert {c["id"]: c["name"] for c in consumers} == {
+        str(visible.id): visible.name,
+        str(hidden.id): REDACTION_VALUE,
+    }

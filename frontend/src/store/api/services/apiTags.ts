@@ -374,6 +374,16 @@ api.enhanceEndpoints({
             invalidatesTags: [{ type: TagTypes.ThemeSettings }],
         },
 
+        getAssistantStatus: {
+            providesTags: [TagTypes.Assistant],
+        },
+        giveAssistantConsent: {
+            invalidatesTags: [TagTypes.Assistant],
+        },
+        askAssistant: {
+            invalidatesTags: (_, error) => (error ? [TagTypes.Assistant] : []),
+        },
+
         ...dataProductOutputPortTags,
         ...dataProductTechnicalAssetsTags,
         ...dataProductTags,

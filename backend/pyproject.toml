@@ -191,6 +191,7 @@ runtime-evaluated-base-classes = [
 "tests/__init__.py" = ["TID251", "E402"]
 "tests/factories/**" = ["TID251"]
 "app/database/alembic/versions/*.py" = ["TID251"]
+"evals/**" = ["T20"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["app"]
